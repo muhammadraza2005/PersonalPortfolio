@@ -1,153 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Muhammad Raza Khan - Full-Stack Developer</title>
+
+    <!-- Favicon / Title Icon -->
+    <link rel="icon" type="image/png" href="assets/730688759_18085083815325231_9125408387023579411_n-removebg-preview.png">
+    <link rel="shortcut icon" type="image/png" href="assets/730688759_18085083815325231_9125408387023579411_n-removebg-preview.png">
+    <link rel="apple-touch-icon" href="assets/730688759_18085083815325231_9125408387023579411_n-removebg-preview.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS with Stitch Modern Minimalist Design Configuration -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#ffffff",
+                        "tertiary": "#a43a3a",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "surface": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "outline": "#6c7a71",
+                        "border-subtle": "#E5E7EB",
+                        "on-primary-container": "#00422b",
+                        "surface-dim": "#dcd9d9",
+                        "tertiary-fixed-dim": "#ffb3af",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#2b6954",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edec",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad7",
+                        "inverse-primary": "#4edea3",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#10b981",
+                        "surface-soft": "#F0FDFA",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#711419",
+                        "secondary-fixed": "#b0f0d6",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "secondary-container": "#adedd3",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-background": "#1c1b1b",
+                        "on-secondary-fixed": "#002117",
+                        "on-primary-fixed": "#002113",
+                        "outline-variant": "#bbcabf",
+                        "on-surface-variant": "#3c4a42",
+                        "primary-fixed-dim": "#4edea3",
+                        "background": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "on-secondary-container": "#306d58",
+                        "surface-variant": "#e5e2e1",
+                        "surface-tint": "#006c49",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#410005",
+                        "on-tertiary-fixed-variant": "#842225",
+                        "primary-fixed": "#6ffbbe",
+                        "surface-bright": "#fcf9f8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-base": "#FFFFFF",
+                        "tertiary-container": "#fc7c78",
+                        "text-muted": "#6B7280",
+                        "primary": "#006c49",
+                        "on-surface": "#1c1b1b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "sm": "0.125rem",
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "8px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "section-gap": "128px",
+                        "grid-gutter": "32px"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "display-xl-mobile": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-xl": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "display-xl-mobile": ["40px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "800" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "display-xl": ["64px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["36px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "label-sm": ["14px", { lineHeight: "1.0", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.7", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom CSS Stylesheet -->
     <link rel="stylesheet" href="style.css">
-    <title>Muhammad Raza Khan - Portfolio</title>
 </head>
 
-<body>
+<body class="bg-surface-base text-on-surface font-body-md antialiased pt-20 selection:bg-primary-container selection:text-white">
 
-    <!-- Header Section Code -->
+    <!-- TopNavBar (Shared Component) -->
+    <nav id="navbar" class="bg-surface/90 backdrop-blur-md text-primary font-label-sm text-label-sm uppercase tracking-wider fixed w-full top-0 z-50 border-b border-border-subtle transition-all duration-300 ease-in-out">
+        <div class="max-w-container-max mx-auto px-stack-lg flex justify-between items-center h-20">
+            <!-- Brand with PFP avatar and name -->
+            <a href="#home" class="flex items-center gap-stack-sm group text-decoration-none">
+                <img src="assets/730688759_18085083815325231_9125408387023579411_n-removebg-preview.png" alt="Muhammad Raza Khan" class="w-10 h-10 rounded-full border border-border-subtle object-cover shadow-sm group-hover:scale-105 transition-transform duration-200">
+                <span class="font-headline-md text-headline-md font-bold text-primary tracking-normal">RAZA</span>
+            </a>
 
-    <header class="header">
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex space-x-stack-lg items-center" id="nav-links">
+                <a class="nav-link text-primary border-b-2 border-primary pb-1 hover:bg-surface-soft transition-all" href="#home">Home</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-soft pb-1 transition-all" href="#about">About</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-soft pb-1 transition-all" href="#services">Services</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-soft pb-1 transition-all" href="#projects">Projects</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-soft pb-1 transition-all" href="#contact">Contact</a>
+            </div>
 
-        <a href="#home" class="logo">Muhammad Raza Khan</a>
+            <!-- Hire Me CTA Button -->
+            <a href="#contact" class="bg-primary-container text-on-primary px-stack-lg py-stack-sm rounded-DEFAULT font-label-sm hover:bg-secondary transition-colors hidden md:inline-flex items-center justify-center">
+                Hire Me
+            </a>
 
-        <i class='bx bx-menu' id='menu-icon'></i>
-        <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </header>
-
-    <!-- Home section Code -->
-
-    <section class="home" id="home">
-        <div class="home-img">
-            <img src="assets/Pfp.png" alt="Profile Picture">
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-toggle" class="md:hidden text-primary p-2 focus:outline-none" aria-label="Toggle navigation menu">
+                <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+            </button>
         </div>
 
-        <div class="home-content">
-            <h3>
-                Hello, Myself
-            </h3>
-            <h1>
-                Muhammad Raza Khan
-            </h1>
-            <h3>and, I'm a <span class="multiple-text">Web Developer</span></h3>
-            <p>Passionate software engineering student with growing expertise in MERN stack development, hands-on
-                project experience, and a keen interest in AI/ML.</p>
-            <div class="social-media">
-                <a href="https://www.linkedin.com/in/muhammad-raza-khan-731827322/"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/muhammadraza2005"><i class='bx bxl-github'></i></a>
-                <a href="https://www.facebook.com/profile.php?id=100041271322439"><i class='bx bxl-facebook'></i></a>
-                <a href="https://www.instagram.com/_raza.x.khan_/"><i class='bx bxl-instagram'></i></a>
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface-base border-b border-border-subtle px-stack-lg py-6 space-y-4 shadow-lg animate-fadeIn">
+            <a class="mobile-nav-link block font-headline-md text-primary py-2 border-b border-border-subtle/50" href="#home">Home</a>
+            <a class="mobile-nav-link block font-headline-md text-on-surface-variant hover:text-primary py-2 border-b border-border-subtle/50" href="#about">About</a>
+            <a class="mobile-nav-link block font-headline-md text-on-surface-variant hover:text-primary py-2 border-b border-border-subtle/50" href="#services">Services</a>
+            <a class="mobile-nav-link block font-headline-md text-on-surface-variant hover:text-primary py-2 border-b border-border-subtle/50" href="#projects">Projects</a>
+            <a class="mobile-nav-link block font-headline-md text-on-surface-variant hover:text-primary py-2 border-b border-border-subtle/50" href="#contact">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block text-center bg-primary-container text-on-primary py-3 rounded-DEFAULT font-label-sm hover:bg-secondary transition-colors">
+                    Hire Me
+                </a>
             </div>
-            <a href="assets/CV Muhammad Raza.pdf" class="btn">Download CV</a>
         </div>
+    </nav>
 
-    </section>
+    <main class="max-w-container-max mx-auto px-stack-lg md:px-[40px] lg:px-grid-gutter">
+        <!-- Hero Section -->
+        <section class="min-h-[80vh] flex items-center pt-16 md:pt-section-gap pb-section-gap" id="home">
+            <div class="flex flex-col-reverse lg:flex-row items-start lg:items-center justify-between gap-12 w-full">
+                <div class="max-w-3xl">
+                    <p class="font-label-sm text-label-sm text-primary-container mb-stack-sm tracking-wider uppercase font-semibold">Hello, I am</p>
+                    <h1 class="text-4xl sm:text-5xl md:text-display-xl font-display-xl text-on-background mb-stack-md tracking-tight">
+                        Muhammad Raza Khan
+                    </h1>
+                    <h2 class="text-2xl sm:text-3xl md:text-headline-lg font-headline-lg text-text-muted mb-stack-lg">
+                        Full-Stack Developer.
+                    </h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-stack-lg">
+                        I build robust, scalable web applications using the MERN stack and integrate cutting-edge AI/ML solutions to solve complex business problems. Focusing on clean code, performance, and exceptional user experiences.
+                    </p>
+                    <div class="flex flex-wrap gap-stack-md pt-2">
+                        <a href="assets/CV Muhammad Raza.pdf" download="CV Muhammad Raza.pdf" class="bg-primary-container text-on-primary px-stack-lg py-[12px] rounded-DEFAULT font-label-sm text-label-sm hover:bg-secondary transition-all hover:shadow-[0_4px_14px_rgba(16,185,129,0.39)] inline-flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">download</span>
+                            Download CV
+                        </a>
+                        <a class="border-[1.5px] border-primary-container text-primary-container px-stack-lg py-[12px] rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-soft transition-colors inline-flex items-center gap-2" href="#projects">
+                            View Work
+                        </a>
+                    </div>
+                </div>
 
-    <!-- About Section Code -->
-    <section class="about" id="about">
-        <div class="about-content">
-            <h2 class="heading">
-                About <span>Me</span>
-            </h2>
-            <h3>
-                I'm a <span>Full-Stack Developer</span>
-            </h3>
-            <p>
-                I'm a Full-Stack Developer with a strong passion for building scalable, user-friendly web applications.
-                I specialize in the MERN stack (MongoDB, Express.js, React, Node.js) and have hands-on experience in
-                both front-end and back-end development. Currently pursuing a degree in Software Engineering, I’m also
-                diving into the world of Artificial Intelligence and Machine Learning to expand my problem-solving
-                toolkit. I thrive in dynamic environments, enjoy collaborating with others, and am always eager to learn
-                and take on new challenges that push the boundaries of technology.
-            </p>
-            <a href="#" class="btn">Read More</a>
+                <!-- Profile Picture Display -->
+                <div class="relative group mx-auto lg:mx-0">
+                    <div class="w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-full p-2 border-2 border-primary-container/20 hover:border-primary-container transition-all duration-300 shadow-[0_10px_30px_rgba(16,185,129,0.1)] bg-surface-soft flex items-center justify-center">
+                        <img src="assets/730688759_18085083815325231_9125408387023579411_n-removebg-preview.png" alt="Muhammad Raza Khan" class="w-full h-full object-cover rounded-full group-hover:scale-102 transition-transform duration-300">
+                    </div>
+                    <div class="absolute -bottom-2 right-2 sm:right-4 bg-surface-base border border-border-subtle px-3 py-1.5 rounded-full shadow-sm flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+                        <span class="text-xs font-semibold text-on-surface">Available for work</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-section-gap border-t border-border-subtle" id="about">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+                <div class="md:col-span-4">
+                    <h2 class="font-headline-lg text-headline-lg text-on-background sticky top-32">About Me</h2>
+                </div>
+                <div class="md:col-span-8 font-body-lg text-body-lg text-on-surface-variant space-y-stack-lg">
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I am a passionate Software Engineer and Full-Stack Developer specializing in the MERN stack. My focus lies in building scalable web applications and exploring the integration of AI/ML to solve complex problems. With a commitment to clean code and exceptional user experiences, I strive to push the boundaries of modern web development.
+                    </p>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Currently pursuing a degree in Software Engineering, I thrive in dynamic environments, enjoy collaborating with cross-functional teams, and am constantly eager to tackle difficult challenges that bridge intelligent computing with intuitive digital design.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-3 py-1.5 rounded-DEFAULT font-medium">MERN Stack</span>
+                        <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-3 py-1.5 rounded-DEFAULT font-medium">AI/ML Integration</span>
+                        <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-3 py-1.5 rounded-DEFAULT font-medium">RESTful APIs</span>
+                        <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-3 py-1.5 rounded-DEFAULT font-medium">Clean Architecture</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-section-gap border-t border-border-subtle" id="services">
+            <div class="mb-stack-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-background mb-stack-sm">Services</h2>
+                <p class="font-body-md text-body-md text-text-muted">What I can do for you.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+                <!-- Card 1 -->
+                <div class="p-[32px] border border-border-subtle rounded-lg bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-shadow group">
+                    <span class="material-symbols-outlined text-primary-container text-[40px] mb-stack-md block group-hover:scale-110 transition-transform">code</span>
+                    <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">Web Development</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Building responsive, performant web applications from scratch using modern frameworks like React and Next.js, backed by robust Node.js APIs.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-[32px] border border-border-subtle rounded-lg bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-shadow group">
+                    <span class="material-symbols-outlined text-primary-container text-[40px] mb-stack-md block group-hover:scale-110 transition-transform">memory</span>
+                    <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">AI/ML Integration</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Implementing intelligent features into applications, from predictive models to natural language processing and computer vision capabilities.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-[32px] border border-border-subtle rounded-lg bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-shadow group">
+                    <span class="material-symbols-outlined text-primary-container text-[40px] mb-stack-md block group-hover:scale-110 transition-transform">smartphone</span>
+                    <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">App Development</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Creating cross-platform mobile experiences that feel native, ensuring seamless performance across iOS and Android ecosystems.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="py-section-gap border-t border-border-subtle" id="projects">
+            <div class="mb-stack-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-background mb-stack-sm">Recent Projects</h2>
+                <p class="font-body-md text-body-md text-text-muted">A selection of my recent work.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-grid-gutter">
+                <!-- Project 1 -->
+                <div class="group border border-border-subtle rounded-lg overflow-hidden bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all">
+                    <div class="aspect-video w-full bg-surface-variant relative overflow-hidden">
+                        <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" alt="Task Management App" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrVK_SdW4qXdT-88yX6To3exkuaRg7okPZpR2O1CUoSZ58Upirfu0oR1yZLBV6KhbX90YzvMGh0_Zj1mUMN0tuj_tH_CSvpVSyEahpxXHVAsfYG1Zn6OLKI48RXuEBwwgGxK6U5m8FEKnxtYBByYht7fR-1q9Sbtr59Bir0b6kt3ilcquyKh76UOJcw4CNsd3ViFcdZDcAP7yaqunWB_XDcXR_oNOdeDJiakkyGxdpG88TwxH82Ex5">
+                    </div>
+                    <div class="p-[24px]">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">Task Management App</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md line-clamp-2">
+                            A comprehensive productivity tool designed for agile teams, featuring real-time collaboration, kanban boards, and advanced reporting.
+                        </p>
+                        <div class="flex flex-wrap gap-stack-sm">
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">React</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Node.js</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group border border-border-subtle rounded-lg overflow-hidden bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all">
+                    <div class="aspect-video w-full bg-surface-variant relative overflow-hidden">
+                        <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" alt="E-commerce Platform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc0G2TLsHUsg75PQpjst8P5fiHqQsLLABT8DgRG8Y9ohUDqvsZMt2daWZPvT9HZhRhuVRiDK3Z3H3VZBDu_K9X1I9vdqdyv3FTd3gUi5HvYRWtnySqvYpnizdim8Ct7ocFjWiaVw_Vb4gv4PsPOmzWK0051TTGTxqjf3POYOs3-dpAjbusFIJFGzOP2sWWzd2JMlqPlyCPIAsB0su7qCFpbjaSAMK3yuRZA-jColJckahIQ9b004nR">
+                    </div>
+                    <div class="p-[24px]">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">E-commerce Platform</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md line-clamp-2">
+                            A scalable headless e-commerce solution with a custom CMS, optimized for high conversion rates and lightning-fast load times.
+                        </p>
+                        <div class="flex flex-wrap gap-stack-sm">
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Next.js</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Stripe</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group border border-border-subtle rounded-lg overflow-hidden bg-surface-base hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all">
+                    <div class="aspect-video w-full bg-surface-variant relative overflow-hidden">
+                        <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" alt="AI Chat Interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcfyZ92Q5sQXhQDkNKfQ7k9RJpNSuoxEnayrNNZ0BIfLX4gE5yAFoiLvIRtpGDeSCslg7LlifYG6RI8proyBhRdrF_Lfk0WbfSa_VYZt5MVZFqTjJna4lh2iuXrTFJcydsv0xLREHHYQktFpRWZAAw7UQ81euG3ekYicwQqSrVQJ6wSqQi9EmFGgd9zNyxgLF9C2P_3BlqXhYMfAnornbDuIQvbJvPC8-WraBjr08sAfvE1cmmdUQs">
+                    </div>
+                    <div class="p-[24px]">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-stack-sm">AI Chat Interface</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md line-clamp-2">
+                            A sophisticated chat interface integrating multiple LLMs, featuring context-aware responses and custom instruction tuning.
+                        </p>
+                        <div class="flex flex-wrap gap-stack-sm">
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Python</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">OpenAI API</span>
+                            <span class="font-label-sm text-label-sm bg-surface-soft text-primary-container px-2 py-1 rounded-sm">Vue.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-section-gap border-t border-border-subtle" id="contact">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+                <div class="md:col-span-5 mb-stack-lg md:mb-0">
+                    <h2 class="font-headline-lg text-headline-lg text-on-background mb-stack-sm">Get In Touch</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-md">
+                        Currently open to new opportunities and interesting projects. Feel free to reach out if you want to collaborate or just say hi.
+                    </p>
+                    <div class="flex gap-stack-md mt-stack-lg">
+                        <a class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded-full text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors" href="https://www.linkedin.com/in/muhammad-raza-khan-731827322/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                            <i class='bx bxl-linkedin text-xl'></i>
+                        </a>
+                        <a class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded-full text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors" href="https://github.com/muhammadraza2005" target="_blank" rel="noopener noreferrer" title="GitHub">
+                            <i class='bx bxl-github text-xl'></i>
+                        </a>
+                        <a class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded-full text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors" href="https://www.instagram.com/_raza.x.khan_/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                            <i class='bx bxl-instagram text-xl'></i>
+                        </a>
+                        <a class="w-10 h-10 flex items-center justify-center border border-border-subtle rounded-full text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors" href="https://www.facebook.com/profile.php?id=100041271322439" target="_blank" rel="noopener noreferrer" title="Facebook">
+                            <i class='bx bxl-facebook text-xl'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <form id="contact-form" class="space-y-stack-md bg-surface-base p-[32px] border border-border-subtle rounded-lg">
+                        <div id="form-alert" class="hidden p-4 rounded-DEFAULT text-sm font-medium"></div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-background mb-2" for="name">Name</label>
+                            <input class="w-full bg-surface-base border border-border-subtle rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all font-body-md" id="name" type="text" placeholder="Your full name" required>
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-background mb-2" for="email">Email</label>
+                            <input class="w-full bg-surface-base border border-border-subtle rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all font-body-md" id="email" type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-background mb-2" for="subject">Subject</label>
+                            <input class="w-full bg-surface-base border border-border-subtle rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all font-body-md" id="subject" type="text" placeholder="Project Inquiry / Hello" required>
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-background mb-2" for="message">Message</label>
+                            <textarea class="w-full bg-surface-base border border-border-subtle rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all font-body-md resize-none" id="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button class="bg-primary-container text-on-primary px-stack-lg py-[12px] rounded-DEFAULT font-label-sm text-label-sm hover:bg-secondary transition-colors w-full md:w-auto flex items-center justify-center gap-2" type="submit">
+                            <span class="material-symbols-outlined text-lg">send</span>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Shared Component) -->
+    <footer class="bg-surface text-primary font-body-md text-body-md w-full py-stack-lg border-t border-border-subtle opacity-90 hover:opacity-100 transition-opacity">
+        <div class="max-w-container-max mx-auto px-stack-lg flex flex-col md:flex-row justify-between items-center gap-stack-md">
+            <div class="font-headline-md text-headline-md font-bold text-on-surface">
+                MRK
+            </div>
+            <div class="text-text-muted text-center text-sm">
+                &copy; 2024 Muhammad Raza Khan. All rights reserved.
+            </div>
+            <div class="flex space-x-stack-md text-sm">
+                <a class="text-text-muted hover:text-primary transition-colors" href="https://github.com/muhammadraza2005" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="text-text-muted hover:text-primary transition-colors" href="https://www.linkedin.com/in/muhammad-raza-khan-731827322/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="text-text-muted hover:text-primary transition-colors" href="https://www.instagram.com/_raza.x.khan_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
         </div>
-        <div class="about-img">
-            <img src="assets/mdp.jpg" alt="About Image">
-        </div>
-    </section>
-
-
-    <!-- Services Section Code -->
-    <section class="services" id="services">
-        <h2 class="heading">
-            My <span>Services</span>
-        </h2>
-        <div class="services-container">
-
-            <div class="services-box">
-                <i class="bx bx-code"></i>
-                <h3>Web Development</h3>
-                <p>I design and build responsive, user-friendly websites using modern technologies like HTML, CSS,
-                    JavaScript, React, and Node.js to ensure seamless performance and functionality.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-
-            <div class="services-box">
-                <i class="bx bx-bot"></i>
-                <h3>AI/ML Development</h3>
-                <p>I develop intelligent systems and machine learning models that analyze data, automate tasks, and
-                    provide smart solutions to real-world problems using Python and ML frameworks.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-
-            <div class="services-box">
-                <i class="bx bxl-android"></i>
-                <h3>App Development</h3>
-                <p>I create smooth and scalable mobile applications for Android platforms with a focus on intuitive
-                    design, performance, and user experience.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-
-
-
-    </section>
-
-    <!-- Contact Section Code -->
-    <section class="contact" id="contact">
-        <h2 class="heading">
-            Contact <span>Me</span>
-        </h2>
-        <form action="#">
-            <div class="input-box">
-                <input type="text" placeholder="Full Name">
-                <input type="email" name="Email" placeholder="Email Address">
-            </div>
-            <div class="input-box">
-                <input type="number" placeholder="Phone Number">
-                <input type="text" placeholder="Email Subject">
-            </div>
-            <textarea name="message" cols="30" rows="10" placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
-
-
-    </section>
-
-    <!-- Footer Section Code -->
-    <footer class="footer">
-        <div class="social">
-            <a href="https://www.linkedin.com/in/muhammad-raza-khan-731827322/"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/muhammadraza2005"><i class='bx bxl-github'></i></a>
-            <a href="https://www.facebook.com/profile.php?id=100041271322439"><i class='bx bxl-facebook'></i></a>
-            <a href="https://www.instagram.com/_raza.x.khan_/"><i class='bx bxl-instagram'></i></a>
-        </div>
-        <p class="copyright">
-            Muhammad Raza Khan &copy; -  All rights reserved.
-        </p>
     </footer>
+
+    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 
