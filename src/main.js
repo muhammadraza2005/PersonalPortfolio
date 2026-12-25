@@ -111,6 +111,9 @@ if (!calm) {
   run.to({}, { duration: 0.8 });
   ScrollTrigger.create({ trigger: '#agents', start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? run.play() : run.pause()) });
 
+  /* The phone scrolls down to the seal list as the tile comes into view */
+  gsap.fromTo('.seal-phone img', { yPercent: 0, y: 0 }, { yPercent: -37, ease: 'none', scrollTrigger: { trigger: '#seal', start: 'top 90%', end: 'top 35%', scrub: 0.4 } });
+
   const num = $('[data-count]');
   const val = { v: +num.dataset.count };
   gsap.to(val, { v: +num.dataset.to, duration: 1.8, ease: 'power2.out', onUpdate: () => (num.textContent = val.v.toFixed(1)), scrollTrigger: { trigger: '#vision', start: 'top 60%', once: true } });
@@ -129,11 +132,21 @@ addEventListener('scroll', () => {
   last = y;
 }, { passive: true });
 
-/* Hold to seal */
+/* Hold to scan: the bar fills while a scan line crosses the QR seal */
 const hold = $('#hold');
-const holdText = $('.txt', hold);
-const fill = gsap.to('#hold .fill', { scaleX: 1, duration: 1.1, ease: 'none', paused: true, onComplete: () => { holdText.textContent = 'Sealed ✓'; } });
-const press = () => { holdText.textContent = 'Hold to seal'; fill.timeScale(1).restart(); };
+const seal = $('#seal');
+const setSeal = (done) => {
+  seal.classList.toggle('sealed', done);
+  $('.txt', hold).textContent = done ? 'Sealed ✓' : 'Hold to scan';
+  $('#seal-state').textContent = done ? 'Verified ✓' : 'Not scanned';
+};
+const fill = gsap.timeline({ paused: true, defaults: { duration: 1.1, ease: 'none' }, onComplete: () => {
+  setSeal(true);
+  if (!calm) gsap.fromTo('.sticker', { scale: 0.88 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1.1, .5)' });
+} })
+  .to('#hold .fill', { scaleX: 1 }, 0)
+  .to('.qr i', { y: 155 }, 0);
+const press = () => { setSeal(false); fill.timeScale(1).restart(); };
 const release = () => { if (fill.progress() < 1) fill.timeScale(2.5).reverse(); };
 hold.addEventListener('pointerdown', press);
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) => hold.addEventListener(e, release));
