@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{url}
+\usepackage{parskip}
+\setlength{\parskip}{0pt}
+
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[top=0.4in, bottom=0.4in, left=0.55in, right=0.55in]{geometry}
+
+\usepackage{tabularx}
+\usepackage{enumitem}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{5pt}{4pt}
+
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+
+\usepackage{fontawesome5}
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill & #2 \\[2pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=1.5pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}
+    }
+
+\newcommand{\project}[3]{%
+\begin{tabularx}{\linewidth}{@{}X >{\raggedleft\arraybackslash}p{0.45\linewidth}@{}}
+\textbf{#1} & \small #2 \\
+\end{tabularx}\vspace{-2pt}
+\begin{itemize}[nosep,after=\strut,leftmargin=1em,itemsep=1pt,label=--]
+    \item #3
+\end{itemize}
+\vspace{3pt}
+}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Muhammad Raza Khan} \\[4pt]
+\small
+\href{https://github.com/muhammadraza2005}{\raisebox{-0.05\height}\faGithub\ muhammadraza2005} \ $|$
+\href{https://www.linkedin.com/in/muhammad-raza-khan-731827322/}{\raisebox{-0.05\height}\faLinkedin\ muhammad-raza-khan} \ $|$
+\href{https://muhammad-raza-personal-portfolio-web.vercel.app/}{\raisebox{-0.05\height}\faGlobe\ portfolio} \ $|$
+\href{mailto:muhammadraxa1905@gmail.com}{\raisebox{-0.05\height}\faEnvelope\ muhammadraxa1905@gmail.com} \ $|$
+\href{tel:+923135870961}{\raisebox{-0.05\height}\faMobile\ +92-313-587-0961} \\
+\end{tabularx}
+
+\section{Summary}
+Software Engineering student at NUST who builds AI, web and mobile apps. Recent work includes a physiotherapy app that tracks exercises through a phone camera, a team of AI agents for football scouting, and a vehicle enrollment app with encrypted records. Works mainly with Next.js, React Native, Python and PostgreSQL.
+
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+2023 -- 2027 & BS Software Engineering at \textbf{National University of Sciences and Technology (NUST)} \hfill Islamabad \\
+\end{tabularx}
+
+\section{Experience}
+
+\begin{joblong}{Network Vulnerability and Security Analysis Intern, NSTP Cybersecurity Zone}{June--Aug 2025}
+\item Built VulneraMind, a penetration testing platform (FastAPI, Next.js/TypeScript) that finds hosts, scans ports, and checks for vulnerabilities using NVD CVE (200k+ records), ExploitDB, and Metasploit.
+\item Used Mistral 7B (Ollama) to write security reports with CVSS-based risk scores and timelines for fixing each issue.
+\end{joblong}
+\vspace{3pt}
+
+\begin{joblong}{Application Developer, AutoGuardian}{Project-Based}
+\item Developed an Android-first vehicle enrollment app with React Native, Expo, TypeScript, and NestJS, covering vehicle records, evidence uploads, and seal fitting.
+\item Kept each organization's PostgreSQL/Supabase data separate with Row-Level Security, encrypted records with \mbox{AES-256-GCM}, and signed QR seals with HMAC-SHA256 so forged ones fail the check.
+\end{joblong}
+
+\section{Projects}
+
+\project{RehabLens, Final-Year Project}{Kotlin, Swift, Python, MediaPipe}
+{Physiotherapy app that counts reps and measures joint angles from one phone camera, and holds back when the view is not clear enough. Built the Android and iOS apps, the live exercise screens, and the model training setup.}
+
+\project{xgScout, AI Football Scouting}{Python, LangGraph, FastAPI, Next.js, ChromaDB}
+{Built a group of AI agents that turns a scouting brief into a shortlist, using data on 2,707 players from Europe's top five leagues. A director agent reviews each shortlist and can send it back for another round.}
+
+\project{YOLO Football Possession Tracking}{Python, YOLOv8, ByteTrack, OpenCV}
+{Two-person study of player, ball, and possession tracking, tested on matches the models had never seen. A dedicated ball detector raised ball mAP@50 from 54.7\% to 87.5\%, and gap filling raised ball coverage to 99.5\%.}
+
+\project{Dental Caries Detection, NUST Research Project}{Python, YOLOv8, U-Net, OpenCV}
+{Built a two-stage pipeline for panoramic X-rays: YOLOv8-Nano finds the decay, then U-Net outlines it. Used CLAHE to improve image contrast and optimized for the Dice coefficient.}
+
+\project{Swift Response, Emergency Management Platform}{Next.js, PostgreSQL, Supabase, Google Maps API}
+{Led the backend for a platform that connects government bodies, NGOs, and citizens in an emergency. Designed the PostgreSQL schema, Supabase API routes, and role-based access.}
+
+\project{EdSorcerer, Virtual Study Group Platform}{Next.js, React, Tailwind CSS, MySQL}
+{Built a study group platform with real-time sessions, shared resources, role-based access, and an AI assistant.}
+
+\project{NovaFetch, Tech Review Aggregator}{Next.js, React, Tailwind CSS, YouTube API, Reddit API}
+{Built a platform that uses an LLM to summarize YouTube and Reddit reviews and show overall sentiment.}
+
+\project{Aaj Kiya Banoan, Meal Recommendation Platform}{Next.js, React, TypeScript, Supabase, PostgreSQL}
+{Built a Pakistani meal planner that suggests dishes from household preferences and history, and explains why.}
+
+\section{Achievements}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Pakistan Topper & IGCSE Information and Communication Technology \\
+\end{tabularx}
+
+\section{Certifications}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\href{https://coursera.org/verify/professional-cert/S0O7WR5H01LT}{IBM RAG and Agentic AI Professional Certificate}, IBM on Coursera & Dec 2026 \\
+\href{https://coursera.org/verify/specialization/1M6QWZ36YDPJ}{Machine Learning Specialization}, DeepLearning.AI and Stanford Online on Coursera & Nov 2026 \\
+\end{tabularx}
+
+\section{Skills}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Web \& Mobile} & Next.js, React, React Native, Expo \\[2pt]
+\textbf{Languages} & Python, C++, Java, JavaScript, TypeScript, SQL \\[2pt]
+\textbf{Backend \& APIs} & NestJS, FastAPI, Flask, REST APIs, API Integration, Supabase \\[2pt]
+\textbf{Databases} & PostgreSQL, MySQL, Supabase, Database Design \\[2pt]
+\textbf{AI/ML} & Computer Vision, YOLOv8, U-Net, OpenCV, Image Segmentation, LLM Integration, Scikit-learn, Pandas \\[2pt]
+\textbf{Security \& Tools} & Git, Vercel, Metasploit, ExploitDB, NVD CVE, CVSS, AES-256-GCM, HMAC-SHA256 \\
+\end{tabularx}
+
+\end{document}
