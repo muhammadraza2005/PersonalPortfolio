@@ -11,7 +11,7 @@ export const projects = [
     kind: 'AI physiotherapy assessment',
     text: 'A final-year project that uses one phone camera to assess rehab exercises, and holds back its judgement when the view is not reliable enough.',
     role: 'Built the Android and iOS apps, the live exercise screens and the model training setup.',
-    stack: ['React Native', 'MediaPipe', 'PyTorch', 'FastAPI'],
+    stack: ['Kotlin', 'Swift', 'MediaPipe', 'PyTorch'],
     repo: `${GH}AliAqdas2/RehabLens`,
     cover: covers.rehabLens,
   },
