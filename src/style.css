@@ -202,6 +202,8 @@ figcaption { font: 400 25px/1.25 'Nanum Pen Script', cursive; text-align: center
 .stretch:focus-visible { outline: none; }
 .stretch:focus-visible::after { outline: 3px solid var(--orange); outline-offset: 4px; }
 .desc { color: #43433f; font-size: 15px; }
+.role { margin-top: 14px; padding: 10px 13px 11px; background: #e6f5eb; border-radius: 13px; font-size: 14px; line-height: 1.45; }
+.role b { display: block; color: var(--green); }
 .stack { font: 500 12px/1.6 var(--mono); color: var(--muted); margin: 14px 0 18px; }
 .card-links { margin-top: auto; display: flex; gap: 10px; }
 .card-links .btn { rotate: -2deg; }
