@@ -104,13 +104,6 @@ if (!calm) {
   $$('.head h2').forEach((h) => gsap.from(h, { y: 44, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
   gsap.from('.giant span', { yPercent: 60, stagger: 0.08, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: '.giant', start: 'top 98%', once: true } });
 
-  /* Agent demo: light the nodes in order while visible */
-  const nodes = $$('.node');
-  const run = gsap.timeline({ repeat: -1, repeatDelay: 0.8, paused: true });
-  [[0], [1], [2, 3], [4]].forEach((g, i) => run.call(() => nodes.forEach((n, k) => n.classList.toggle('lit', g.includes(k))), null, i * 0.8));
-  run.to({}, { duration: 0.8 });
-  ScrollTrigger.create({ trigger: '#agents', start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? run.play() : run.pause()) });
-
   /* The phone scrolls down to the seal list as the tile comes into view */
   gsap.fromTo('.seal-phone img', { yPercent: 0, y: 0 }, { yPercent: -37, ease: 'none', scrollTrigger: { trigger: '#seal', start: 'top 90%', end: 'top 35%', scrub: 0.4 } });
 
@@ -132,6 +125,101 @@ addEventListener('scroll', () => {
   last = y;
 }, { passive: true });
 
+/* xgScout: the agents pass the brief around until the director is happy */
+const agents = $('#agents');
+const crew = $$('.agent');
+const balls = $$('.ball', agents);
+const spot = (n) => ({ x: crew[n].offsetLeft, y: crew[n].offsetTop });
+const drawPasses = () => {
+  const path = (a, b, cls = '', bend = 0) => {
+    const [p, q] = [spot(a), spot(b)];
+    return `<path class="${cls}" d="M${p.x} ${p.y}Q${(p.x + q.x) / 2} ${(p.y + q.y) / 2 + bend} ${q.x} ${q.y}"/>`;
+  };
+  $('.passes').innerHTML = path(0, 1) + path(1, 2) + path(1, 3) + path(2, 4) + path(3, 4) + path(4, 1, 'back', 14);
+};
+const mark = (on, done = [], no = -1) => crew.forEach((el, i) => {
+  el.classList.toggle('on', on.includes(i));
+  el.classList.toggle('done', done.includes(i));
+  el.classList.toggle('no', i === no);
+});
+let match;
+const kickOff = () => {
+  const playing = !match || !match.paused();
+  match?.kill();
+  drawPasses();
+  if (calm) return mark([], [0, 1, 2, 3, 4]);
+  const t = gsap.timeline({ repeat: -1, defaults: { duration: 0.6, ease: 'power2.inOut' } });
+  const puck = $('i', crew[0]).offsetWidth;
+  const at = (n) => ({ x: spot(n).x + puck * 0.46, y: spot(n).y + puck * 0.36 });
+  const pass = (a, b) => {
+    t.to(balls[0], { ...at(a), rotation: '+=260' });
+    t.to(balls[1], { ...at(b), rotation: '+=260' }, '<');
+  };
+  const say = (fn, wait) => { t.call(fn); t.to({}, { duration: wait }); };
+  t.set(balls, { ...at(0), opacity: 1, scale: 1 });
+  say(() => { agents.classList.add('waiting'); mark([0]); }, 1.6);
+  pass(1, 1); say(() => mark([1], [0]), 0.8);
+  pass(2, 3); say(() => mark([2, 3], [0, 1]), 0.9);
+  pass(4, 4); say(() => mark([4], [0, 1, 2, 3]), 0.7);
+  say(() => { mark([4], [0], 4); agents.classList.add('rejected'); }, 1.1);
+  pass(1, 1); say(() => mark([1], [0], 4), 0.7);
+  say(() => agents.classList.remove('rejected'), 0);
+  pass(2, 3); say(() => mark([2, 3], [0, 1]), 0.7);
+  pass(4, 4); say(() => mark([4], [0, 1, 2, 3]), 0.7);
+  const card = $('.dossier');
+  t.to(balls, { x: card.offsetLeft + 30, y: card.offsetTop + 12, rotation: '+=300', scale: 0.7, duration: 0.55 });
+  t.to(balls, { opacity: 0, duration: 0.2 });
+  t.call(() => { agents.classList.remove('waiting'); mark([], [0, 1, 2, 3, 4]); }, null, '<');
+  t.to({}, { duration: 3.6 });
+  match = t;
+  if (!playing) t.pause();
+};
+kickOff();
+new ResizeObserver(kickOff).observe(agents);
+
+/* RehabLens: reps count only while the whole body is in view */
+const rehab = $('#rehab');
+const rehabBtn = $('#rehab-btn');
+const knee = { deg: 66 };
+let reps = 1;
+let lost = false;
+const showKnee = () => {
+  $('#rehab-angle').textContent = lost ? '–' : `${Math.round(knee.deg)}°`;
+  $('.shin').setAttribute('transform', `rotate(${(knee.deg - 92) * 0.72} 273 354)`);
+  gsap.set('.gauge i', { scaleX: (92 - knee.deg) / 68 });
+};
+const bend = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.25, onUpdate: showKnee })
+  .set(knee, { deg: 92 })
+  .to(knee, { deg: 24, duration: 1.25, ease: 'sine.inOut' })
+  .call(() => { reps = (reps % 4) + 1; $('#rehab-reps').textContent = reps; })
+  .to(knee, { deg: 92, duration: 1.25, ease: 'sine.inOut' });
+const setLost = (now) => {
+  lost = now;
+  rehab.classList.toggle('lost', lost);
+  $('#rehab-state').textContent = lost ? 'On hold' : 'Counting';
+  rehabBtn.textContent = lost ? 'Step back in' : 'Step out of view';
+  if (!calm) bend.paused(lost);
+  showKnee();
+};
+/* Plays both states by itself until a visitor takes over */
+const tour = gsap.timeline({ paused: true, repeat: -1 })
+  .call(setLost, [false], 0).call(setLost, [true], 7.2).to({}, { duration: 3.4 }, 7.2);
+let touring = !calm;
+rehabBtn.addEventListener('click', () => {
+  touring = false;
+  tour.pause();
+  $('#rehab-state').setAttribute('role', 'status');
+  setLost(!lost);
+});
+showKnee();
+if (!calm) {
+  ScrollTrigger.create({ trigger: agents, start: 'top bottom', end: 'bottom top', onToggle: (v) => match.paused(!v.isActive), onRefresh: (v) => match.paused(!v.isActive) });
+  ScrollTrigger.create({ trigger: rehab, start: 'top bottom', end: 'bottom top', onToggle: (v) => {
+    if (touring) tour.paused(!v.isActive);
+    bend.paused(!v.isActive || lost);
+  } });
+}
+
 /* Hold to scan: the bar fills while a scan line crosses the QR seal */
 const hold = $('#hold');
 const seal = $('#seal');
@@ -142,7 +230,7 @@ const setSeal = (done) => {
 };
 const fill = gsap.timeline({ paused: true, defaults: { duration: 1.1, ease: 'none' }, onComplete: () => {
   setSeal(true);
-  if (!calm) gsap.fromTo('.sticker', { scale: 0.88 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1.1, .5)' });
+  if (!calm) gsap.fromTo('#seal .sticker', { scale: 0.88 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1.1, .5)' });
 } })
   .to('#hold .fill', { scaleX: 1 }, 0)
   .to('.qr i', { y: 155 }, 0);

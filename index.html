@@ -63,14 +63,37 @@
       <div class="head"><h2>From model to phone,<br><span class="grey">I like the whole stack.</span></h2><p>Four kinds of work, each taken from a project further down this page.</p></div>
       <div class="bento">
         <article class="tile wide reveal">
-          <div class="demo agents" id="agents">
-            <svg viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true"><g class="wires" fill="none"><path d="M58 150H243"/><path d="M243 150C340 150 330 82 429 82"/><path d="M243 150C340 150 330 218 429 218"/><path d="M429 82C530 82 500 150 582 150"/><path d="M429 218C530 218 500 150 582 150"/></g></svg>
-            <span class="node" style="left:9%;top:50%">Brief</span><span class="node" style="left:38%;top:50%">Data scout</span><span class="node" style="left:67%;top:27.3%">Tactical fit</span><span class="node" style="left:67%;top:72.7%">Market risk</span><span class="node" style="left:91%;top:50%">Report</span>
+          <div class="demo agents" id="agents" role="img" aria-label="xgScout's agents pass a scouting brief between them like a football. The director sends the first shortlist back, then approves the next one.">
+            <svg class="pitch" viewBox="0 0 800 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 18H780V312H20zM400 18V312M20 85H105V245H20M780 85H695V245H780"/><circle cx="400" cy="165" r="56"/></svg>
+            <svg class="passes" aria-hidden="true"></svg>
+            <div class="agent a1"><i>1</i><b>Brief intake</b><small>Intake</small></div><div class="agent a2"><i>2</i><b>Data scout</b><small>SQLite</small></div><div class="agent a3"><i>3</i><b>Tactical fit</b><small>Playbooks</small></div><div class="agent a4"><i>4</i><b>Market &amp; risk</b><small>Live news</small></div><div class="agent a5"><i>5</i><b>Director gate</b><small>Critic</small></div>
+            <span class="sent-back">↩ Sent back</span>
+            <div class="slip brief"><small>The brief</small><p>Find 3 U23 left-footed ball-playing CBs for a high-line 4-3-3 under €25M</p></div>
+            <div class="slip dossier"><small>Final dossier</small><b>Lucas Beraldo</b><p>Paris S-G · €22.0M</p><p class="fact"><span>Left centre-back</span><span>5.87 PrgP/90</span></p></div>
+            <img class="ball" src="/ball.svg" alt="" width="26" height="26"><img class="ball" src="/ball.svg" alt="" width="26" height="26">
           </div>
-          <div class="tile-copy"><h3>Agents that check each other.</h3><p>xgScout splits a scouting brief between specialist agents, then a director agent reviews the result.</p></div>
+          <div class="tile-copy"><h3>Agents that check each other.</h3><p>xgScout splits a scouting brief between specialist agents, then a director agent reviews the result and can send it back.</p></div>
         </article>
         <article class="tile reveal">
-          <div class="demo phone-demo"><img src="/img/rehab-cue.webp" alt="RehabLens exercise screen" loading="lazy" decoding="async"></div>
+          <div class="demo rehab" id="rehab">
+            <div class="rehab-side">
+              <div class="sticker"><small>Knee flexion</small><b id="rehab-angle">66°</b><span class="gauge" aria-hidden="true"><i></i></span><span class="state" id="rehab-state">Counting</span></div>
+              <button class="hold" id="rehab-btn" type="button">Step out of view</button>
+            </div>
+            <div class="rehab-phone"><svg viewBox="0 34 390 620" role="img" aria-label="RehabLens live exercise screen, tracking a seated knee bend">
+              <rect y="34" width="390" height="466" fill="#2b3335"/>
+              <g class="frame" fill="none" stroke-width="5" stroke-linecap="round"><path d="M110 158v-22h22M352 158v-22h-22M110 462v22h22M352 462v22h-22"/></g>
+              <g fill="#14191a"><circle cx="38" cy="74" r="22"/><circle cx="352" cy="74" r="22"/></g><path d="m33 69 10 10M43 69 33 79M348 68v12M356 68v12" stroke="#fff" stroke-width="3"/>
+              <g fill="#fff"><text x="195" y="71" text-anchor="middle" font-size="17" font-weight="650">Knee bend no support</text><text x="195" y="92" text-anchor="middle" font-size="14" opacity=".7">Left · Set 1 of 2</text><text id="rehab-reps" x="22" y="194" font-size="82" font-weight="750">1</text><text x="24" y="226" font-size="16" opacity=".75">of 4 reps</text></g>
+              <g class="body" fill="none" stroke="#40d3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="205" cy="171" r="21"/><path d="M202 192 194 228M137 361 145 296 155 225 233 231 241 300 249 360M155 225 172 354H273M233 231 219 354 221 475"/>
+                <g class="shin" transform="rotate(-19 273 354)"><path d="M273 354V469"/><circle cx="273" cy="469" r="6" fill="#40d3b8" stroke="none"/></g>
+                <g fill="#40d3b8" stroke="none"><circle cx="155" cy="225" r="6"/><circle cx="233" cy="231" r="6"/><circle cx="145" cy="296" r="6"/><circle cx="241" cy="300" r="6"/><circle cx="137" cy="361" r="6"/><circle cx="249" cy="360" r="6"/><circle cx="172" cy="354" r="6"/><circle cx="219" cy="354" r="6"/><circle cx="221" cy="475" r="6"/></g>
+                <circle cx="273" cy="354" r="18" stroke="#ff8a2b" stroke-width="3"/><circle cx="273" cy="354" r="8" fill="#ff8a2b" stroke="none"/>
+              </g>
+              <rect y="500" width="390" height="160" fill="#101617"/><g fill="#fff" font-size="23" font-weight="700"><g class="seen"><text x="24" y="543">Tracking you clearly.</text><text x="24" y="573">Keep going.</text></g><g class="unseen"><text x="24" y="543">Step back so your whole</text><text x="24" y="573">body is in frame.</text></g></g>
+            </svg></div>
+          </div>
           <div class="tile-copy"><h3>Apps that know their limits.</h3><p>RehabLens reports on an exercise only when the camera view supports it.</p></div>
         </article>
         <article class="tile reveal">

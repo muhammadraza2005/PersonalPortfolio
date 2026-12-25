@@ -40,7 +40,7 @@ h2 { font-size: clamp(36px, 5vw, 66px); font-weight: 720; line-height: 1.02; let
 .skip:focus { top: 12px; }
 
 /* Raised pill look shared by buttons, nav and labels */
-.btn, .pill, .node { background: #fff; border: 2px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); }
+.btn, .pill { background: #fff; border: 2px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); }
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; font-weight: 650; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .25s var(--spring), box-shadow .2s; }
 .btn:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 6px 0 var(--ink); }
 .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
@@ -137,14 +137,60 @@ figcaption { font: 400 25px/1.25 'Nanum Pen Script', cursive; text-align: center
 .tile-copy { padding: 20px 24px 26px; }
 .tile h3 { font-size: 23px; font-weight: 720; letter-spacing: -.02em; margin-bottom: 5px; }
 .tile-copy p { color: var(--muted); font-size: 15px; max-width: 48ch; }
-.agents svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wires path { vector-effect: non-scaling-stroke; stroke: var(--green); stroke-width: 3; stroke-dasharray: 7 8; animation: flow 1s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -15; } }
-.node { position: absolute; translate: -50% -50%; padding: 9px 17px; font-weight: 650; font-size: 14px; white-space: nowrap; }
-.node.lit { background: var(--lime); }
-.node { transition: background .35s; }
-.phone-demo { display: grid; place-items: start center; background: var(--orange); }
-.phone-demo img { width: 215px; margin-top: 30px; border: 7px solid var(--ink); border-radius: 30px; }
+.agents { background: repeating-linear-gradient(90deg, #00843d 0 9%, #0b8e48 9% 18%); }
+.agents > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.pitch { stroke: #fff; stroke-opacity: .32; stroke-width: 2; }
+.passes path { stroke: #fff; stroke-opacity: .75; stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.passes .back { stroke: var(--orange); stroke-opacity: 1; stroke-width: 4; stroke-dasharray: 9 8; opacity: 0; transition: opacity .3s; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -17; } }
+.agent { position: absolute; left: var(--x); top: var(--y); translate: -50% -23px; display: grid; justify-items: center; color: #fff; white-space: nowrap; }
+.agent i { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 7px; border-radius: 50%; border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); background: #fff; color: var(--ink); font: 760 20px/1 var(--display); transition: background .3s, scale .45s var(--spring); }
+.agent b { font-size: 14px; line-height: 1.3; }
+.agent small { font: 500 11.5px/1.3 var(--mono); opacity: .85; }
+.agent.done i { background: var(--lime); }
+.agent.on i { background: var(--lime); scale: 1.2; }
+.agent.no i { background: var(--orange); }
+.a1 { --x: 9%; --y: 21%; }
+.a2 { --x: 28%; --y: 38%; }
+.a3 { --x: 46%; --y: 19%; }
+.a4 { --x: 46%; --y: 67%; }
+.a5 { --x: 62%; --y: 41%; }
+.sent-back { position: absolute; left: 62%; top: 12%; translate: -50% 0; padding: 5px 13px; border: 2px solid var(--ink); border-radius: 99px; box-shadow: 0 3px 0 var(--ink); background: var(--orange); font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; scale: .6; transition: opacity .2s, scale .4s var(--spring); }
+.rejected .sent-back { opacity: 1; scale: 1; }
+.rejected .back { opacity: 1; }
+.slip { position: absolute; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 11px 15px 13px; }
+.slip small { font: 600 11.5px/1.3 var(--mono); color: var(--green); }
+.brief { left: 16px; bottom: 20px; width: 252px; rotate: -2deg; }
+.brief p { margin-top: 3px; font-size: 13.5px; font-weight: 600; line-height: 1.38; }
+.dossier { right: 18px; top: 50%; width: clamp(150px, 25%, 200px); translate: 0 -50%; rotate: 3deg; transition: background .4s; }
+.dossier b { display: block; margin-top: 4px; font: 740 21px/1.15 var(--display); letter-spacing: -.02em; }
+.dossier p { font-size: 13.5px; }
+.dossier .fact { display: grid; gap: 6px; margin-top: 10px; }
+.fact span { padding: 4px 10px; border-radius: 9px; background: #e6f5eb; font-size: 12.5px; font-weight: 650; }
+.dossier > :not(small), .fact span { transition: opacity .35s, color .35s; }
+.waiting .dossier > :not(small) { color: transparent; background: #ecece7; border-radius: 7px; }
+.waiting .fact span { background: transparent; }
+.ball { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; }
+.rehab { display: flex; justify-content: center; gap: clamp(12px, 2vw, 24px); padding: 0 12px; background: var(--orange); }
+.rehab-side { flex: 0 1 138px; min-width: 122px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; }
+.rehab .sticker { max-width: 138px; rotate: -4deg; }
+.rehab .sticker small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rehab .sticker b { margin: 0; font-size: 42px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.gauge { display: block; height: 8px; margin: 6px 4px 9px; border-radius: 9px; background: #e6e6e0; overflow: hidden; }
+.gauge i { display: block; height: 100%; border-radius: 9px; background: var(--green); transform: scaleX(.4); transform-origin: 0 0; }
+.rehab .state { background: var(--lime); }
+.rehab .hold { padding: 13px 12px; font-size: 13px; }
+.rehab-phone { flex: 0 1 206px; min-width: 0; height: 340px; margin-top: 30px; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: #101617; }
+.rehab-phone svg { display: block; width: 100%; height: auto; }
+.rehab-phone text { font-family: var(--body); }
+.frame { stroke: var(--lime); transition: stroke .3s; }
+.body { transition: transform .75s var(--ease), opacity .5s; }
+.unseen, .lost .seen { opacity: 0; }
+.lost .unseen { opacity: 1; }
+.lost .frame { stroke: var(--orange); stroke-dasharray: 9 9; }
+.lost .body { transform: translateX(230px); opacity: 0; }
+.lost .gauge i { opacity: 0; }
+.rehab.lost .state { background: #ffe3c9; }
 .seal-demo { display: flex; justify-content: center; gap: clamp(12px, 2vw, 26px); padding: 0 12px; background: var(--green); }
 .seal-phone { flex: 0 1 206px; min-width: 0; height: 340px; margin-top: 30px; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: #fff; }
 .seal-phone img { width: 100%; height: auto; transform: translateY(-37%); }
@@ -286,8 +332,24 @@ form .btn { justify-self: start; }
   .cards, .bento { grid-template-columns: 1fr; }
   .wide { grid-column: auto; }
   .demo { height: 290px; }
-  .node { padding: 6px 9px; font-size: 11px; }
-  .seal-phone { height: 300px; }
+  .agent { translate: -50% -17px; }
+  .agent i { width: 34px; height: 34px; margin-bottom: 5px; font-size: 15px; }
+  .agent b { font-size: 11.5px; }
+  .agent small { font-size: 10px; }
+  .a1 { --x: 13%; --y: 13%; }
+  .a2 { --x: 34%; --y: 36%; }
+  .a3 { --x: 60%; --y: 10%; }
+  .a4 { --x: 60%; --y: 43%; }
+  .a5 { --x: 85%; --y: 25%; }
+  .sent-back { left: auto; right: 10px; top: 9px; translate: none; padding: 2px 9px; font-size: 11.5px; }
+  .ball { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .brief, .dossier { left: 14px; right: 14px; top: auto; bottom: 16px; width: auto; height: 82px; translate: none; rotate: -1deg; padding: 9px 14px; transition: opacity .35s; }
+  .dossier { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 12px; rotate: 1deg; }
+  .dossier small, .dossier b, .dossier p { grid-column: 1; }
+  .dossier b { margin: 0; font-size: 19px; }
+  .dossier .fact { grid-area: 1 / 2 / 4; align-self: center; margin: 0; }
+  .waiting .dossier, .agents:not(.waiting) .brief { opacity: 0; }
+  .seal-phone, .rehab-phone { height: 300px; }
   .stat { width: 206px; }
   .stat b { font-size: 30px; }
   .desk { grid-template-columns: 1fr; padding: 28px 20px 36px; }
