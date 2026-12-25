@@ -55,7 +55,8 @@ h2 { font-size: clamp(36px, 5vw, 66px); font-weight: 720; line-height: 1.02; let
 .pill { display: flex; align-items: center; min-height: 48px; }
 .brand { justify-self: start; gap: 8px; padding: 4px 18px 4px 6px; text-decoration: none; transform: rotate(-3deg); font: 760 19px var(--display); transition: transform .35s var(--spring); }
 .brand:hover { transform: rotate(2deg) scale(1.04); }
-.brand img { width: 34px; height: 34px; border-radius: 50%; background: var(--lime); }
+.brand img { width: 34px; height: 34px; transition: transform .7s var(--ease); }
+.brand:hover img { transform: rotate(360deg); }
 .links { padding: 0 8px; }
 .links a { padding: 9px 13px; font-weight: 550; font-size: 14.5px; text-decoration: none; border-radius: 99px; transition: background .2s, color .2s; }
 .links a:hover { background: var(--tile); }
@@ -177,21 +178,22 @@ figcaption { font: 400 25px/1.25 'Nanum Pen Script', cursive; text-align: center
 .cover > img, .cover > svg, .cover > div { transition: transform .7s var(--ease); }
 .card:hover .cover > * { transform: scale(1.045); }
 .cover text { font-family: var(--body); }
-.phones { background: var(--lime); }
-.phones img { position: absolute; width: 41%; border: 5px solid var(--ink); border-radius: 20px; top: 13%; left: 8%; rotate: -5deg; }
-.phones img + img { left: auto; right: 8%; top: 24%; rotate: 5deg; }
 .dishes { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; background: #fff; }
 .dishes img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .dishes b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -4deg; background: var(--orange); border: 2px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); padding: 7px 17px; font: 720 18px var(--display); white-space: nowrap; }
-.dash { stroke-dasharray: 9 9; }
-.card:hover .dash { animation: dash .7s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -18; } }
-.lap { stroke-dasharray: 12 88; }
-.card:hover .lap { animation: lap 2s linear infinite; }
-@keyframes lap { to { stroke-dashoffset: -100; } }
-.sweep { transform-origin: 240px 150px; }
-.card:hover .sweep { animation: spin 2.6s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.cover .code text { font-family: var(--mono); }
+.yolo-cover img { width: 100%; height: 100%; object-fit: cover; }
+.ag { background: var(--orange); overflow: hidden; }
+.ag-phone { position: absolute; width: 41%; height: 100%; top: 11%; left: 8%; rotate: -5deg; border: 5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; }
+.ag-phone + .ag-phone { left: 50%; top: 19%; rotate: 5deg; }
+.ag-phone img { width: 100%; height: auto; animation: pan 11s ease-in-out infinite alternate; }
+.ag-phone + .ag-phone img { animation-duration: 13s; animation-direction: alternate-reverse; }
+@keyframes pan { from, 8% { transform: translateY(0); } 92%, to { transform: translateY(-58%); } }
+.ag-badge { position: absolute; width: 17%; left: 41%; top: 9%; rotate: -4deg; animation: badge 5s infinite; }
+.ag-badge path:last-child { animation: tick 5s ease-out infinite; }
+@keyframes badge { 0%, 34%, 100% { transform: scale(1); } 12% { transform: scale(.86); } 24% { transform: scale(1.08); } }
+@keyframes tick { 0%, 12% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
+.cover.off *, .demo.off * { animation-play-state: paused !important; }
 .card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
 .kind { font: 600 12px/1.4 var(--mono); color: var(--green); }
 .card h3 { font-size: clamp(27px, 2.5vw, 35px); font-weight: 750; letter-spacing: -.045em; line-height: 1.03; margin: 8px 0 10px; }

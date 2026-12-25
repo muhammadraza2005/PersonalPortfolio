@@ -200,6 +200,17 @@ if (finePointer) {
   }));
 }
 
+/* Animated covers: only run the ones on screen, or hold a still frame */
+const loops = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+  target.classList.toggle('off', !isIntersecting);
+  const art = $('svg[data-still]', target);
+  if (!art || calm) return;
+  if (isIntersecting) art.unpauseAnimations();
+  else art.pauseAnimations();
+}));
+$$('.cover, .demo').forEach((el) => loops.observe(el));
+if (calm) $$('svg[data-still]').forEach((art) => { art.pauseAnimations(); art.setCurrentTime(+art.dataset.still); });
+
 /* Clocks */
 const zones = [['Islamabad', 'Asia/Karachi'], ['Dubai', 'Asia/Dubai'], ['London', 'Europe/London'], ['New York', 'America/New_York']]
   .map(([city, timeZone]) => ({ city, fmt: new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }) }));
