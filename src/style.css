@@ -83,7 +83,8 @@ h1 { font-size: clamp(38px, 4.9vw, 74px); font-weight: 740; line-height: 1.02; l
 @keyframes wave { 0%, 45%, 100% { rotate: 0deg; } 8%, 24% { rotate: 18deg; } 16%, 32% { rotate: -10deg; } }
 .note { position: absolute; z-index: 3; right: 98%; top: 26%; width: max-content; font: 400 32px/1 'Nanum Pen Script', cursive; color: var(--green); rotate: -6deg; text-align: right; }
 .note svg { width: 104px; margin: 4px 0 0 auto; }
-.tokens span { position: absolute; font: 600 15px var(--mono); color: #a5a5a0; will-change: transform; }
+.tokens { position: absolute; inset: 0; }
+.tokens span { position: absolute; white-space: nowrap; font: 600 15px var(--mono); color: #a5a5a0; will-change: transform; }
 .tokens .far { font-size: 13px; color: #cfcfca; filter: blur(1.5px); }
 
 /* Intro */
@@ -136,8 +137,7 @@ figcaption { font: 400 25px/1.25 'Nanum Pen Script', cursive; text-align: center
 .tile h3 { font-size: 23px; font-weight: 720; letter-spacing: -.02em; margin-bottom: 5px; }
 .tile-copy p { color: var(--muted); font-size: 15px; max-width: 48ch; }
 .agents svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.agents svg { object-fit: fill; }
-.wires path { stroke: var(--green); stroke-width: 3; stroke-dasharray: 7 8; animation: flow 1s linear infinite; }
+.wires path { vector-effect: non-scaling-stroke; stroke: var(--green); stroke-width: 3; stroke-dasharray: 7 8; animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -15; } }
 .node { position: absolute; translate: -50% -50%; padding: 9px 17px; font-weight: 650; font-size: 14px; white-space: nowrap; }
 .node.lit { background: var(--lime); }
@@ -225,7 +225,7 @@ input, textarea { width: 100%; border: 1.5px solid #c9c9c3; border-radius: 13px;
 input:focus, textarea:focus { outline: 3px solid #00843d40; border-color: var(--green); }
 form .btn { justify-self: start; }
 #form-alert { background: #e6f5eb; color: #004d23; border-radius: 13px; padding: 12px 15px; font-size: 14.5px; overflow-wrap: anywhere; }
-.giant { font: 780 clamp(40px, 13.6vw, 236px)/.95 var(--display); letter-spacing: -.055em; white-space: nowrap; text-align: center; margin: clamp(50px, 7vw, 100px) 0 22px; padding-bottom: .1em; }
+.giant { font: 780 clamp(40px, 12.6vw, 236px)/.95 var(--display); letter-spacing: -.055em; white-space: nowrap; text-align: center; margin: clamp(50px, 7vw, 100px) 0 22px; padding-bottom: .1em; }
 .giant span { display: inline-block; }
 .foot { border-top: 1px solid #ffffff55; padding-top: 18px; display: flex; justify-content: space-between; font-size: 14px; }
 
@@ -241,6 +241,8 @@ form .btn { justify-self: start; }
   .links { position: absolute; top: 62px; right: 0; flex-direction: column; align-items: stretch; width: min(260px, 80vw); border-radius: 26px; padding: 12px; visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.96); transform-origin: 100% 0; transition: opacity .25s, transform .35s var(--spring), visibility .25s; }
   .links.open { visibility: visible; opacity: 1; transform: none; }
   .links a { padding: 13px 16px; font-size: 17px; }
+  .note { right: auto; left: -15%; top: -2%; font-size: 23px; line-height: .95; text-align: left; }
+  .note svg { width: 52px; margin: 2px 0 0 26px; }
   .cards { grid-template-columns: 1fr 1fr; }
   .bento { grid-template-columns: 1fr 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
@@ -249,7 +251,7 @@ form .btn { justify-self: start; }
   .track { display: block; width: auto; height: auto; min-height: 0; padding: 40px var(--pad); }
   .career-title { width: auto; padding: 0 0 48px; }
   .career-title .mono { position: static; margin-top: 12px; }
-  .stops { display: block; height: auto; margin-left: 20px; }
+  .stops { position: relative; z-index: 1; display: block; height: auto; margin-left: 20px; }
   .stops li, .stops li:nth-child(n) { width: auto; margin: 0; padding: 0 0 46px 40px; }
   .stops li:last-child { padding-bottom: 0; }
   .stops li:nth-child(n)::before { display: none; }
@@ -259,11 +261,9 @@ form .btn { justify-self: start; }
 @media (max-width: 700px) {
   .hero { min-height: max(100svh, 640px); }
   .portrait { width: min(300px, 74vw, 46svh); }
-  .hello { left: auto; right: -13%; top: 47%; font-size: 15px; padding: 7px 10px 7px 14px; }
+  .hello { left: auto; right: -13%; top: 58%; font-size: 15px; padding: 7px 10px 7px 14px; }
   .hello i { font-size: 22px; }
-  .note { right: auto; left: -15%; top: -2%; font-size: 23px; line-height: .95; text-align: left; }
-  .note svg { width: 52px; margin: 2px 0 0 26px; }
-  .tokens .far, .tokens span:nth-child(2), .tokens span:nth-child(5) { display: none; }
+  .tokens .far, .tokens span:nth-child(2), .tokens span:nth-child(5), .tokens span:nth-child(6), .tokens span:nth-child(8) { display: none; }
   .head { flex-direction: column; align-items: flex-start; gap: 18px; }
   .cards, .bento { grid-template-columns: 1fr; }
   .wide { grid-column: auto; }
