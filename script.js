@@ -65,7 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Contact Form Submission Handling
+    // 4. Contact Form: open the visitor's email app with the message filled in
+    const CONTACT_EMAIL = 'muhammadraxa1905@gmail.com';
     const contactForm = document.getElementById('contact-form');
     const formAlert = document.getElementById('form-alert');
 
@@ -73,16 +74,19 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = document.getElementById('name').value;
+            const field = (id) => document.getElementById(id).value.trim();
+            const body = `${field('message')}\n\nFrom: ${field('name')}\nEmail: ${field('email')}`;
+            // Email links need CRLF line breaks
+            const mailto = `mailto:${CONTACT_EMAIL}`
+                + `?subject=${encodeURIComponent(field('subject'))}`
+                + `&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+
+            // The page can't tell whether an email app opened or the email was sent,
+            // so keep the form filled in and show the address as a fallback.
             formAlert.className = 'p-4 rounded-DEFAULT text-sm font-medium bg-surface-soft text-primary border border-primary-container/30 animate-fadeIn';
-            formAlert.innerHTML = `<strong>Thank you, ${name}!</strong> Your message has been received. I will get back to you shortly.`;
-            formAlert.classList.remove('hidden');
+            formAlert.textContent = `Your email app should open with your message. Press send there to finish. If nothing opens, email me at ${CONTACT_EMAIL}.`;
 
-            contactForm.reset();
-
-            setTimeout(() => {
-                formAlert.classList.add('hidden');
-            }, 6000);
+            window.location.href = mailto;
         });
     }
 });
