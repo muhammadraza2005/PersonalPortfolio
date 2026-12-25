@@ -37,7 +37,7 @@ if (!calm) {
   gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.1 } })
     .from('.line > span', { yPercent: 110, stagger: 0.1 })
     .from('.sub, .hero-cta', { y: 20, autoAlpha: 0, stagger: 0.08 }, 0.35)
-    .from('.disc', { scale: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0.25)
+    .from('.sky', { autoAlpha: 0, scale: 0.9, duration: 1.8, ease: 'power2.out' }, 0.15)
     .from('.clip', { yPercent: 25, autoAlpha: 0 }, 0.4)
     .from('.hello', { scale: 0, ease: 'back.out(2)', duration: 0.7 }, 1)
     .from('.note', { autoAlpha: 0, x: -20, duration: 0.7 }, 1.1)
@@ -296,7 +296,7 @@ const loops = new IntersectionObserver((entries) => entries.forEach(({ target, i
   if (isIntersecting) art.unpauseAnimations();
   else art.pauseAnimations();
 }));
-$$('.cover, .demo').forEach((el) => loops.observe(el));
+$$('.cover, .demo, .hero').forEach((el) => loops.observe(el));
 if (calm) $$('svg[data-still]').forEach((art) => { art.pauseAnimations(); art.setCurrentTime(+art.dataset.still); });
 
 /* Clocks */

@@ -76,7 +76,11 @@ h1 { font-size: clamp(38px, 4.9vw, 74px); font-weight: 740; line-height: 1.02; l
 .hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
 .hero-copy { position: relative; z-index: 3; }
 .portrait { position: relative; margin-top: auto; width: min(420px, 70vw, 52svh); aspect-ratio: 1 / 1.12; will-change: transform; }
-.disc { position: absolute; left: 0; right: 0; bottom: -14%; aspect-ratio: 1; border-radius: 50%; background: var(--green); }
+/* Two seamless cloud layers drift behind the photo and fade into the page */
+.sky { position: absolute; inset: -14% -75% -4%; overflow: hidden; background: linear-gradient(#cfe0d5, #a9c6b4 60%, #c3d8ca); -webkit-mask: radial-gradient(closest-side, #000 38%, #0009 66%, transparent); mask: radial-gradient(closest-side, #000 38%, #0009 66%, transparent); }
+.sky i { position: absolute; inset: 0 -100% 0 0; background: url(/img/clouds.webp) 0 0 / 50% 100%; animation: drift 90s linear infinite; }
+.sky i + i { right: -220%; background-size: 50% 150%; background-position: 0 40%; opacity: .7; animation-duration: 150s; animation-direction: reverse; }
+@keyframes drift { to { transform: translateX(-50%); } }
 .clip { position: absolute; left: -10%; right: -10%; bottom: 0; top: 4%; display: flex; justify-content: center; align-items: flex-start; }
 .clip img { height: auto; width: 92%; max-width: none; }
 .hello { position: absolute; z-index: 3; left: 88%; top: 34%; display: flex; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 20px 20px 20px 5px; box-shadow: 0 5px 0 var(--ink); padding: 10px 14px 10px 20px; font: 720 19px var(--display); white-space: nowrap; rotate: 5deg; }
@@ -239,7 +243,7 @@ figcaption { font: 400 25px/1.25 'Nanum Pen Script', cursive; text-align: center
 .ag-badge path:last-child { animation: tick 5s ease-out infinite; }
 @keyframes badge { 0%, 34%, 100% { transform: scale(1); } 12% { transform: scale(.86); } 24% { transform: scale(1.08); } }
 @keyframes tick { 0%, 12% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
-.cover.off *, .demo.off * { animation-play-state: paused !important; }
+.cover.off *, .demo.off *, .hero.off * { animation-play-state: paused !important; }
 .card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
 .kind { font: 600 12px/1.4 var(--mono); color: var(--green); }
 .card h3 { font-size: clamp(27px, 2.5vw, 35px); font-weight: 750; letter-spacing: -.045em; line-height: 1.03; margin: 8px 0 10px; }
